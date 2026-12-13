@@ -70,3 +70,17 @@ python scripts/deploy_pic_assets.py
 - Hall event visual keys: [ASSET-hall-events-visual.md](../../../docs/ASSET-hall-events-visual.md)
 - Location day/night props audit: [AUDIT-location-daynight-props.md](../../../docs/AUDIT-location-daynight-props.md)
 - Game-wide visual report: [visual_gamewide_report.txt](../../../tools/visual_gamewide_report.txt)
+
+## 5. AI Art Generation Rules
+
+- **Background crowd limit:** Never generate dense crowds — **maximum 2–3 background people** per scene for clean focus, fewer background artifacts, and lower VRAM pressure.
+- **Consolidated folder structure:** Group generated assets into shared folders per story arc/character (e.g., all Amanda + Legare scenes in `images/events/amanda/legare/`), never creating a separate folder per single image.
+- **Delete replaced old files:** Whenever deploying newly generated `.webp` assets, always delete old replaced files (`.png`, `.jpg`, obsolete duplicates) in their place.
+- **Format & deployment:** `1280×720` `.webp` (`quality=88, method=6`), strictly 1 `.webp` per key under `images/` (no duplicate `.png` copies).
+- **Props & fabrics:** Medieval wooden/clay/pewter tableware only (no glass or porcelain); lightweight silhouette-hugging dress fabrics without excess bulk, yet **100% opaque** (zero sheer/transparent skin bleed-through).
+- **Ilmater cleanliness canon (body & clothing):** Cult of Ilmater followers (including villagers, apprentices, blacksmiths, neighbor boys, and townsfolk) ALWAYS appear with **clean washed matte skin, clean-shaven male faces, and freshly laundered spotless neat medieval clothing** with zero dirt, grime, soot, stains, or rags (unless a scene explicitly depicts a mud fall or street brawl).
+- **Named NPC canon refs & professions:** Create dedicated neutral-background character reference portraits (`D:\ComfyUI_windows_portable\ComfyUI\input\*_canon_ref_768.png`) for recurring named NPCs (e.g. Jens & Bruno, Peter the blacksmith, Otto the tanner's son) reflecting their exact professions so faces and attire remain consistent across scenes.
+- **Dual-uniform variants (`_u0` / `_u1`):** For scenes with Amanda or other tavern workers that can occur after switching to the revealing uniform (`GirlUniformLevel[girl] = 1`), generate paired normal (`_u0`) and revealing (`_u1`) frames and dispatch by `GirlUniformLevel`.
+- **Authentic medieval cut (Year 1100, zero modern menswear):** Men and artisans must wear period-accurate medieval clothing only (mid-thigh/knee-length loose linen or wool laced tunics/cotes, wide leather belts with pouches, laced medieval jerkins/surcoats, draped chaperon hoods, tailored wool hose, soft leather turnshoes/boots; blacksmith apron secured by plain tied leather straps). **Forbidden:** modern buttoned waistcoats/vests, modern trousers/chinos, derby shoes, or modern aprons with metal clasps/carabiners.
+- **Diverse Amanda expressions & angles:** Pull matching emotion/pose references from `D:\PIc\amanda_kohya_v3_pic_quality_dataset` (235 frames, 71 expression/angle variations) tailored to each scene rather than repeating one static frontal reference.
+- **Faces, skin & anatomy:** Use each character's canonical face reference directly, matte natural skin (zero oily cheek shine), zero toothy grins (`оскал`), crisp natural eyes without oversized doll styling, and 2 clean anatomically separated hands per character.
