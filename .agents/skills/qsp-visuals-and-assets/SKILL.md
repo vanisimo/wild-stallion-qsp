@@ -63,6 +63,10 @@ python scripts/audit_location_images.py
 
 # Deploy source images from PIc/ into images/
 python scripts/deploy_pic_assets.py
+
+# Canonical face fix (InSwapper + Forge CodeFormer)
+D:\stable-diffusion-webui-forge\venv\Scripts\python.exe tools/face_swap_canon.py --list-chars
+D:\stable-diffusion-webui-forge\venv\Scripts\python.exe tools/face_swap_canon.py --input <src> --output <dst.webp> --char amanda --resize-1280x720
 ```
 
 ## 4. Asset Documentation & Registries
@@ -84,3 +88,4 @@ python scripts/deploy_pic_assets.py
 - **Authentic medieval cut (Year 1100, zero modern menswear):** Men and artisans must wear period-accurate medieval clothing only (mid-thigh/knee-length loose linen or wool laced tunics/cotes, wide leather belts with pouches, laced medieval jerkins/surcoats, draped chaperon hoods, tailored wool hose, soft leather turnshoes/boots; blacksmith apron secured by plain tied leather straps). **Forbidden:** modern buttoned waistcoats/vests, modern trousers/chinos, derby shoes, or modern aprons with metal clasps/carabiners.
 - **Diverse Amanda expressions & angles:** Pull matching emotion/pose references from `D:\PIc\amanda_kohya_v3_pic_quality_dataset` (235 frames, 71 expression/angle variations) tailored to each scene rather than repeating one static frontal reference.
 - **Faces, skin & anatomy:** Use each character's canonical face reference directly, matte natural skin (zero oily cheek shine), zero toothy grins (`оскал`), crisp natural eyes without oversized doll styling, and 2 clean anatomically separated hands per character.
+- **Canonical face swap + CodeFormer standard:** For character identity consistency after scene generation (`Ideogram 4.6` or raw 1100 AD `SDXL`), run `tools/face_swap_canon.py` (`inswapper_128.onnx` + `Forge CodeFormer` `visibility=0.75, weight=0.65` on a `2.4×` elliptical mask) using `tools/face_canon_refs.json` (single-file or `--batch`). Do **not** run a secondary SDXL `img2img` pass over CodeFormer output (it lowers identity similarity).
